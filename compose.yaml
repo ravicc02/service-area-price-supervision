@@ -1,0 +1,48 @@
+name: price-supervision
+services:
+  db:
+    image: mysql:8.0.46
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-price_supervision}
+      MYSQL_USER: ${DB_USER:-supervision}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD in .env}
+      TZ: Asia/Shanghai
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  app:
+    image: price-supervision-app:${REVISION:-local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        REVISION: ${REVISION:-local}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["127.0.0.1:${APP_PORT:-8080}:8080"]
+    environment:
+      TZ: Asia/Shanghai
+      PORT: "8080"
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-price_supervision}
+      DB_USER: ${DB_USER:-supervision}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      INITIAL_PASSWORD: ${INITIAL_PASSWORD:-}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      IMAGE_DIR: /app/data/images
+    volumes:
+      - app-data:/app/data
+volumes:
+  db-data:
+  app-data:

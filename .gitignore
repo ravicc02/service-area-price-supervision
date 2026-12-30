@@ -1,0 +1,7 @@
+backend/data/
+data/
+backend/target/
+frontend/node_modules/
+frontend/dist/
+.env
+.local/
