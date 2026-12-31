@@ -97,17 +97,17 @@ npm --prefix frontend run build
 backend/    Spring Boot 后端（api / application / domain / infrastructure / config / bootstrap）
 frontend/   Vue 3 前端（src/{api,services,stores,router,types,config,utils,views,components}）
 db/         schema.sql 建表脚本、demo-data.sql 演示数据说明
-docs/       ARCHITECTURE.md、PRD-TRACEABILITY.md、VALIDATION.md
-screenshots/ 桌面与移动、深浅色界面截图
+docs/       ARCHITECTURE.md、PRD.md、CONTRACT.md、PRD-TRACEABILITY.md、VALIDATION.md
+docs/项目文档/  01–10 全流程文档、实施部署文档、测试用例、分工计划
+docs/screenshots/ 桌面与移动、深浅色界面截图
 Dockerfile / compose.yaml / compose.test.yaml / .env.example   容器部署
 deploy.ps1 / test-local.ps1   部署与本地检查脚本
 run.sh      无 Docker 本地启动
-PRD.md      产品需求文档；01–10 为全流程文档；CONTRACT.md 为前后端接口契约
 ```
 
 ## 与文档编号对应
 
 - 功能 FR-01～FR-21（03 需求规格说明书）：账号组织 FR-01/02、商品清单 FR-03/04、任务报送 FR-05～09、巡检 FR-10、参考价与判定 FR-11～14、工单 FR-15～18、工作台台账统计 FR-19～21。逐项追踪见 [docs/PRD-TRACEABILITY.md](docs/PRD-TRACEABILITY.md)。
 - 模块 M-01～M-08（04 系统设计）：账号组织、商品清单、任务报送、现场巡检、参考价与判定、工单、统计台账、附件审计。
-- 接口按 04 §5 与 CONTRACT.md；判定与状态机决策见 05 ADR-003～005。
+- 接口按 04 §5 与 docs/CONTRACT.md；判定与状态机决策见 05 ADR-003～005。
 - 验收用例 A01–A12（PRD §8）与 AC-01～AC-14（03 表 7）的执行记录填入 07 测试报告与 09 交付验收报告。

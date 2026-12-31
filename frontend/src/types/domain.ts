@@ -1,4 +1,4 @@
-// 领域类型：与项目根 CONTRACT.md 的用户/组织/分页结构对应。
+// 领域类型：与docs/docs/CONTRACT.md 的用户/组织/分页结构对应。
 export type Role = 'ADMIN' | 'REGULATOR' | 'STORE' | 'INSPECTOR'
 
 export interface User {

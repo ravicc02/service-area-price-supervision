@@ -1,4 +1,4 @@
-// 接口层：严格按 CONTRACT.md。统一错误 {code,message}，401 清令牌并跳登录。
+// 接口层：严格按 docs/CONTRACT.md。统一错误 {code,message}，401 清令牌并跳登录。
 // fetch 只允许出现在本层（scripts/check-architecture.mjs 校验）；页面与组件经 services 调用。
 export class ApiError extends Error {
   status: number

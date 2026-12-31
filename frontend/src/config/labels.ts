@@ -1,4 +1,4 @@
-// 枚举英文码 → 中文映射（CONTRACT.md：枚举英文码 + 前端中文映射）。
+// 枚举英文码 → 中文映射（docs/CONTRACT.md：枚举英文码 + 前端中文映射）。
 export const ROLE_LABEL: Record<string, string> = {
   ADMIN: '系统管理员', REGULATOR: '片区监管员', STORE: '门店经办人', INSPECTOR: '巡检员',
 }
